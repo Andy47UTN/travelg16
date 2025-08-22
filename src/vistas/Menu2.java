@@ -1271,7 +1271,79 @@ public class Menu2 extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_jTVistaEstadiaImporteDiarioActionPerformed
 
     private void jBVistaCiudadAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBVistaCiudadAgregarActionPerformed
-        // TODO add your handling code here:
+          Ciudad ciudadNueva = new Ciudad();
+        Provincia provinciaAux = new Provincia();
+        Pais paisAux = new Pais();
+
+        Date selectedDateCheckin = jDCVistaCiudadTemporadaAlta.getDate();
+
+        if (selectedDateCheckin != null) {
+            temporadaAlta = selectedDateCheckin.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+        } else {
+            temporadaAlta = LocalDate.of(2023,12,31);
+        }
+
+        if (!vistaCiudadProvincia.equals("Nueva Provincia")) {
+            if (!vistaCiudadPais.equals("Nuevo Pais")) {
+                paisAux = PaisData.buscarPaisPorNombre(vistaCiudadPais);
+                provinciaAux = ProvinciaData.buscarProvinciaPorNombre(vistaCiudadProvincia);
+                ciudadNueva.setPais(paisAux);
+                ciudadNueva.setProvincia(provinciaAux);
+                ciudadNueva.setNombre(jTVistaCiudadCiudad.getText());
+                ciudadNueva.setFechaDeTemporadaAlta(temporadaAlta);
+                ciudadNueva.setEstado(true);
+                CiudadData.cargarCiudad(ciudadNueva);
+            } else if (vistaCiudadPais.equals("Nuevo Pais")) {
+                paisAux.setNombre(jTVistaCiudadPais.getText());
+                PaisData.cargarPais(paisAux);
+                provinciaAux = ProvinciaData.buscarProvinciaPorNombre(vistaCiudadProvincia);
+                ciudadNueva.setPais(paisAux);
+                ciudadNueva.setProvincia(provinciaAux);
+                ciudadNueva.setNombre(jTVistaCiudadCiudad.getText());
+                ciudadNueva.setFechaDeTemporadaAlta(temporadaAlta);
+                ciudadNueva.setEstado(true);
+                CiudadData.cargarCiudad(ciudadNueva);
+            }
+        } else if (!vistaCiudadPais.equals("Nuevo Pais")) {
+            paisAux = PaisData.buscarPaisPorNombre(vistaCiudadPais);
+            provinciaAux.setNombre(jTVistaCiudadProvincia.getText());
+            provinciaAux.setPais(paisAux);
+            ProvinciaData.cargarProvincia(provinciaAux);
+            ciudadNueva.setNombre(jTVistaCiudadCiudad.getText());
+            ciudadNueva.setProvincia(provinciaAux);
+            ciudadNueva.setPais(paisAux);
+            ciudadNueva.setFechaDeTemporadaAlta(temporadaAlta);
+            ciudadNueva.setEstado(true);
+            CiudadData.cargarCiudad(ciudadNueva);
+        } else {
+            paisAux.setNombre(jTVistaCiudadPais.getText());
+            PaisData.cargarPais(paisAux);
+            provinciaAux.setNombre(jTVistaCiudadProvincia.getText());
+            provinciaAux.setPais(paisAux);
+            ProvinciaData.cargarProvincia(provinciaAux);
+            ciudadNueva.setNombre(jTVistaCiudadCiudad.getText());
+            ciudadNueva.setProvincia(provinciaAux);
+            ciudadNueva.setPais(paisAux);
+            ciudadNueva.setFechaDeTemporadaAlta(temporadaAlta);
+            ciudadNueva.setEstado(true);
+            CiudadData.cargarCiudad(ciudadNueva);
+        }
+
+        jTVistaCiudadCiudad.setText("");
+
+        jDCVistaCiudadTemporadaAlta.setDate(null);
+
+        jTVistaCiudadProvincia.setText("");
+        jTVistaCiudadProvincia.setVisible(false);
+        jTVistaCiudadPais.setVisible(false);
+
+        jTVistaCiudadPais.setText("");
+        jLNombreProvincia.setVisible(false);
+        jLNombrePais.setVisible(false);
+
+        cargarProvincias();
+        cargarPaises();
     }//GEN-LAST:event_jBVistaCiudadAgregarActionPerformed
 
     private void jBVistaEstablecimientoAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBVistaEstablecimientoAgregarActionPerformed
